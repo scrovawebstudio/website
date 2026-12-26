@@ -36,6 +36,19 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Hosting
+
+Cloudflare Workers serves the built site as static files, configured in `wrangler.jsonc`. The Cloudflare project uses these build settings:
+
+| Setting | Value |
+| --- | --- |
+| Project name | `scrova-web-studio` (must match `name` in `wrangler.jsonc`) |
+| Production branch | `Sujit-Dev` |
+| Build command | `npm run build:cloudflare` |
+| Deploy command | `npx wrangler deploy` |
+
+`npm run build:cloudflare` builds the site for the root of a domain. `npm run deploy` still publishes to GitHub Pages under `/website/`, until that site is retired.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
