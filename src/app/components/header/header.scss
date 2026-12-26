@@ -1,5 +1,8 @@
 @use '../../../styles.scss' as *;
 
+// Must match Bootstrap's lg breakpoint, which navbar-expand-lg and d-lg-* use in header.html
+$nav-expand: 992px;
+
 .navbar-brand, .nav-link:hover, .nav-link:active, .nav-link.active {
     color: $primary-golden;
 }
@@ -75,6 +78,28 @@ header {
     border: none;
     padding: 0;
 }
+
+.navbar-toggler-icon .bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: white;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    border-radius: 2px;
+}
+
+.navbar-toggler.open .bar1 {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.navbar-toggler.open .bar2 {
+    opacity: 0;
+}
+
+.navbar-toggler.open .bar3 {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
 .collapse {
     display: none;
 }
@@ -146,27 +171,6 @@ header {
         height: 20px;
     }
 
-    .navbar-toggler-icon .bar {
-        display: block;
-        width: 100%;
-        height: 2px;
-        background: white;
-        transition: transform 0.25s ease, opacity 0.25s ease;
-        border-radius: 2px;
-    }
-
-    .navbar-toggler.open .bar1 {
-        transform: translateY(9px) rotate(45deg);
-    }
-
-    .navbar-toggler.open .bar2 {
-        opacity: 0;
-    }
-
-    .navbar-toggler.open .bar3 {
-        transform: translateY(-9px) rotate(-45deg);
-    }
-
     .navbar-brand {
         order: 2;
         font-size: 24px;
@@ -222,7 +226,7 @@ header {
     }
 }
 
-@media (max-width: ($tablet - 1px)) and (min-width: $mobile) {
+@media (max-width: ($nav-expand - 1px)) and (min-width: $mobile) {
     .navbar {
         flex-direction: column;
         gap: 0;
@@ -289,7 +293,7 @@ header {
     }
 }
 
-@media (min-width: $tablet) {
+@media (min-width: $nav-expand) {
     .navbar {
         flex-direction: row;
         align-items: center;

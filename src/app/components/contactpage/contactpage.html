@@ -78,7 +78,7 @@
                 <div class="button-group">
                     <button type="submit" [disabled]="contactForm.invalid" class="btn btn-primary submit-btn">Send
                         Email</button>
-                    <button (click)="sendWhatsApp()" [disabled]="contactForm.invalid"
+                    <button type="button" (click)="sendWhatsApp()" [disabled]="contactForm.invalid"
                         class="btn btn-primary submit-btn">Connect on WhatsApp</button>
                 </div>
             </form>

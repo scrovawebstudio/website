@@ -40,7 +40,7 @@ export class Contactpage {
 
   sendWhatsApp() {
     const { name, email, message } = this.contactForm.value;
-    const text = `Name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+    const text = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMessage: ${message}`);
     const phone = '918149862034';
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }
