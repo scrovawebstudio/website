@@ -12,9 +12,7 @@
                 </span>
             </button>
             <a class="navbar-brand" routerLink="/home">sujitgajare</a>
-            <button class="btn btn-primary get-started-btn d-lg-none">
-                <span routerLink="/contact">Get Started</span>
-            </button>
+            <a class="btn btn-primary get-started-btn d-lg-none" routerLink="/contact">Get Started</a>
         </div>
         <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent"
             [class.show]="isMenuOpen">
@@ -33,9 +31,7 @@
                 </li>
             </ul>
         </div>
-        <button class="btn btn-primary get-started-btn d-none d-lg-block">
-            <span routerLink="/contact">Get Started</span>
-        </button>
+        <a class="btn btn-primary get-started-btn d-none d-lg-block" routerLink="/contact">Get Started</a>
     </nav>
     <div class="nav-backdrop" [class.active]="isMenuOpen" (click)="toggleMenu()"></div>
 
