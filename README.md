@@ -49,14 +49,6 @@ Cloudflare Workers serves the built site as static files, configured in `wrangle
 
 `npm run build:cloudflare` builds the site for the root of a domain. `npm run deploy` still publishes to GitHub Pages under `/website/`, until that site is retired.
 
-## Editing the content
-
-- Contact details, services and the site's public address are in `src/app/site.ts`.
-- Testimonials, promises and common questions are in `src/app/pages/home/home.ts`.
-- Every page is built as its own HTML file so search engines can read it. Page titles and descriptions are in `src/app/app.routes.ts`.
-
-When the site moves to a new address, change `url` in `src/app/site.ts` and the addresses in `public/sitemap.xml` and `public/robots.txt`.
-
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

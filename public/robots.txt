@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://scrovawebstudio.github.io/website/sitemap.xml
