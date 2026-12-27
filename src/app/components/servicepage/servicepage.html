@@ -11,6 +11,8 @@
 
 <section class="service-list-section">
   <div class="container">
+    <app-service-guide />
+
     <div class="service-list">
 
       @for (service of services; track service.title) {
@@ -20,7 +22,7 @@
           <div class="service-desc">
             <strong class="service-strong">{{ service.tagline }}</strong>
             <p class="service-text">{{ service.detail }}</p>
-            <a class="service-cta" routerLink="/contact">{{ service.cta }} →</a>
+            <a class="service-cta" routerLink="/contact" [queryParams]="{ service: service.label }">{{ service.cta }} →</a>
           </div>
         </div>
       </div>

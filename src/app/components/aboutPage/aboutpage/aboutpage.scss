@@ -5,9 +5,8 @@
     color: white;
     position: relative;
     overflow: visible;
-    padding: 120px 0 160px 0;
-    height: 50vh;
-    min-height: 450px; // keeps the white text on green on short screens
+    padding: 70px 0 30px;
+    min-height: 480px; // keeps the white text on green
 
     &::before {
         content: '';
@@ -22,6 +21,10 @@
     .container {
         position: relative;
         z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 64px;
     }
 
     h1 {
@@ -201,8 +204,12 @@
 // Responsive styles
 @media (max-width: ($mobile - 1px)) {
     .about-hero {
-        padding: 80px 20px 100px 20px;
-        height: auto;
+        padding: 48px 8px 60px;
+
+        .container {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+        }
 
         h1 {
             font-size: 2.25rem;
@@ -270,7 +277,11 @@
 
 @media (max-width: ($tablet - 1px)) and (min-width: $mobile) {
     .about-hero {
-        padding: 100px 20px 120px 20px;
+        padding: 60px 20px 40px;
+
+        .container {
+            gap: 32px;
+        }
 
         h1 {
             font-size: 2.75rem;

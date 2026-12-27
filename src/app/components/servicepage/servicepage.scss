@@ -4,9 +4,7 @@
     color: white;
     position: relative;
     overflow: visible;
-    padding: 120px 0 160px 0;
-    height: 50vh;
-    min-height: 450px; // keeps the white text on green on short screens
+    padding: 110px 0 200px; // the helper below covers the last 150px
 
     &::before {
         content: '';
@@ -106,8 +104,6 @@
 @media (max-width: ($mobile - 1px)) {
     .services-section {
         padding: 80px 20px 100px 20px;
-        height: auto;
-        min-height: 0;
 
         h1 {
             font-size: 2.25rem;

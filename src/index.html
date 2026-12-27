@@ -18,10 +18,13 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts — only what's actually used -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Fonts: served from this site, so no other server has to answer first -->
+  <link rel="preload" href="assets/fonts/ibm-plex-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'IBM Plex Serif'; font-weight: 400; font-display: swap; src: url(assets/fonts/ibm-plex-serif.woff2) format('woff2'); }
+    @font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(assets/fonts/inter.woff2) format('woff2'); }
+  </style>
 
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">

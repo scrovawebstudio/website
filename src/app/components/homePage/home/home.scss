@@ -24,7 +24,7 @@
     max-width: 1240px;
 }
 
-main {
+.hero {
     padding: 80px 0px 100px 0px;
     color: white;
     gap: 80px;
@@ -94,7 +94,7 @@ img {
         height: max(95vh, 800px);
     }
 
-    main {
+    .hero {
         flex-direction: column;
         text-align: center;
         padding: 40px 20px 60px 20px;
@@ -128,7 +128,7 @@ img {
 }
 
 @media (max-width: ($tablet - 1px)) and (min-width: $mobile) {
-    main {
+    .hero {
         gap: 40px;
         padding: 60px 20px 80px 20px;
     }
@@ -148,7 +148,7 @@ img {
 
 // Keeps the hero off the screen edges where the container fills the width
 @media (min-width: $tablet) and (max-width: 1300px) {
-    main {
+    .hero {
         padding-left: 35px;
         padding-right: 35px;
     }

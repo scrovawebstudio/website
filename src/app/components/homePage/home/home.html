@@ -1,4 +1,4 @@
-<main class="d-flex justify-content-equal align-items-center container homepage-bg">
+<div class="hero d-flex justify-content-equal align-items-center container homepage-bg">
     <div class="left-section">
         <span class="text-golden">EXPERT FRONTEND SOLUTIONS</span>
 
@@ -11,12 +11,14 @@
         </div>
     </div>
     <div class="right-section">
-        <img src="assets/homepage-img.webp" alt="Developer working at a dual-monitor desk setup" class="img-fluid">
+        <img src="assets/homepage-img.webp" srcset="assets/homepage-img-560.webp 560w, assets/homepage-img.webp 640w" sizes="(max-width: 767px) 70vw, 490px"
+            width="640" height="641" fetchpriority="high" alt="Developer working at a dual-monitor desk setup" class="img-fluid">
     </div>
 
-</main>
+</div>
 <app-services />
 <app-about />
 <app-why-us />
+<app-speed-demo />
 <app-projects />
 <app-about-me />

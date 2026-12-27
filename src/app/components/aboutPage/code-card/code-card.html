@@ -1,0 +1,23 @@
+<div class="card">
+    <div class="tab">
+        <i></i><i></i><i></i>
+        <span>sujit.ts</span>
+        <button type="button" (click)="ran.set(true)">▶ Run</button>
+    </div>
+
+    <code class="code">
+        <span class="line"><b>const</b> sujit = &#123;</span>
+        @for (fact of facts; track fact.key) {
+        <span class="line fact">{{ fact.key }}: @if (fact.value.length > 1) {[}@for (value of fact.value; track value; let last = $last) {<em>'{{ value }}'</em>@if (!last) {, }}@if (fact.value.length > 1) {]},</span>
+        }
+        <span class="line">&#125;;</span>
+    </code>
+
+    <div class="output" role="status">
+        @if (ran()) {
+        <span class="greeting">&gt; Hello! Let's build something together.</span>
+        } @else {
+        <span class="waiting">&gt; Press Run to say hello</span>
+        }
+    </div>
+</div>

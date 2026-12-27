@@ -2,8 +2,9 @@ import { Component, DOCUMENT, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
-import { ENQUIRY_OPTIONS, LINKS } from '../../content';
+import { LINKS, SERVICE_LIST } from '../../content';
 
 type Field = 'message' | 'name' | 'email';
 type Draft = Record<Field | 'service', string>;
@@ -26,7 +27,7 @@ export class Contactpage {
   private readonly http = inject(HttpClient);
 
   protected readonly links = LINKS;
-  protected readonly options = ENQUIRY_OPTIONS;
+  protected readonly options = SERVICE_LIST;
 
   protected readonly contactForm: FormGroup = inject(FormBuilder).group({
     service: [''],
@@ -42,6 +43,14 @@ export class Contactpage {
   protected readonly draft = toSignal(this.contactForm.valueChanges.pipe(map(tidy)), {
     initialValue: tidy(this.contactForm.value)
   });
+
+  constructor() {
+    // Links on the Services page say which service to choose, such as ?service=Shopify%20store
+    const chosen = inject(ActivatedRoute).snapshot.queryParamMap.get('service');
+    if (this.options.some((option) => option.label === chosen)) {
+      this.contactForm.patchValue({ service: chosen });
+    }
+  }
 
   protected showError(field: Field): boolean {
     const control = this.contactForm.controls[field];

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ServiceGuide } from '../service-guide/service-guide';
 import { SERVICE_LIST } from '../../content';
 
 @Component({
   selector: 'app-servicepage',
-  imports: [RouterLink],
+  imports: [RouterLink, ServiceGuide],
   templateUrl: './servicepage.html',
   styleUrl: './servicepage.scss',
 })

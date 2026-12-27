@@ -1,0 +1,22 @@
+<section class="guide">
+    <div class="question">
+        <h2 id="guide-title">Not sure what you need?</h2>
+        <p>Pick what sounds like you.</p>
+
+        <div class="choices" role="radiogroup" aria-labelledby="guide-title">
+            @for (service of choices; track service.need) {
+            <label class="choice">
+                <input type="radio" name="need" [checked]="service === chosen()" (change)="chosen.set(service)" />
+                <span>{{ service.need }}</span>
+            </label>
+            }
+        </div>
+    </div>
+
+    <div class="answer" aria-live="polite">
+        <span class="hint">You need</span>
+        <h3>{{ chosen().title }}</h3>
+        <p>{{ chosen().detail }}</p>
+        <a routerLink="/contact" [queryParams]="{ service: chosen().label }">{{ chosen().cta }} →</a>
+    </div>
+</section>
