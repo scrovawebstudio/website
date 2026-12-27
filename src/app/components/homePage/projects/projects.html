@@ -1,0 +1,30 @@
+<section class="projects-section">
+	<div class="container">
+		<div class="heading">
+			<h2>My Work</h2>
+			<p>Live projects you can open and try.</p>
+		</div>
+
+		@for (project of projects; track project.name) {
+		<div class="project">
+			<div class="devices">
+				<div class="laptop">
+					<img [src]="'assets/' + project.image + '.webp'"
+						[srcset]="'assets/' + project.image + '-720.webp 720w, assets/' + project.image + '.webp 1280w'"
+						sizes="(max-width: 767px) 85vw, 620px" [alt]="project.imageAlt" width="1280" height="800" loading="lazy">
+				</div>
+				<div class="laptop-base"></div>
+				<div class="mobile">
+					<img [src]="'assets/' + project.image + '-phone.webp'" [alt]="project.name + ' on a phone'" width="320" height="570" loading="lazy">
+				</div>
+			</div>
+
+			<div class="project-text">
+				<h3>{{ project.name }}</h3>
+				<p>{{ project.text }}</p>
+				<a [href]="project.url" target="_blank" rel="noopener">Visit {{ project.name }} →</a>
+			</div>
+		</div>
+		}
+	</div>
+</section>

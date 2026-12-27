@@ -1,4 +1,4 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
 .homepage-bg {
     // position: relative;          // establish stacking context
@@ -13,7 +13,9 @@
         /* angle the background – tweak the degree as needed */
         transform: skewY(-10deg); // negative skew makes the bottom edge slant
         z-index: -1; // put it behind the content
-        max-height: 82vh;
+        // The pixel minimum keeps the white text on green on short screens
+        bottom: auto;
+        height: max(82vh, 738px);
     }
 }
 
@@ -22,7 +24,7 @@
     max-width: 1240px;
 }
 
-main {
+.hero {
     padding: 80px 0px 100px 0px;
     color: white;
     gap: 80px;
@@ -68,7 +70,7 @@ img {
 
 .homepage-btn {
     background-color: $primary-golden;
-    color: white;
+    color: $primary-green;
     border: none;
     padding: 14px 32px;
     font-size: 16px;
@@ -79,7 +81,7 @@ img {
 }
 
 .homepage-btn:hover {
-    background-color: #d8831c;
+    background-color: #dfa257;
 }
 
 .text-golden {
@@ -89,10 +91,10 @@ img {
 // Responsive styles
 @media (max-width: ($mobile - 1px)) {
     .homepage-bg::before {
-        max-height: 95vh;
+        height: max(95vh, 800px);
     }
 
-    main {
+    .hero {
         flex-direction: column;
         text-align: center;
         padding: 40px 20px 60px 20px;
@@ -126,7 +128,7 @@ img {
 }
 
 @media (max-width: ($tablet - 1px)) and (min-width: $mobile) {
-    main {
+    .hero {
         gap: 40px;
         padding: 60px 20px 80px 20px;
     }
@@ -141,5 +143,13 @@ img {
 
     .right-section {
         max-width: 35%;
+    }
+}
+
+// Keeps the hero off the screen edges where the container fills the width
+@media (min-width: $tablet) and (max-width: 1300px) {
+    .hero {
+        padding-left: 35px;
+        padding-right: 35px;
     }
 }

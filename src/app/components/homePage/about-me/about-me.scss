@@ -1,4 +1,4 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
 .about-me-section {
     padding: 80px 0;
@@ -19,6 +19,7 @@
 
         img {
             width: 100%;
+            height: auto;
             box-shadow: 10px 10px 0px 0px $primary-golden;
             border-top-left-radius: 50px;
             border-top-right-radius: 0px;
@@ -44,7 +45,41 @@
             color: #555;
             margin: 0 auto;
             line-height: 1.6;
-            max-width: 420px;
+            max-width: 460px;
+        }
+
+        .role {
+            color: $primary-green;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .profile-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 22px;
+            border: 2px solid $primary-green;
+            border-radius: 50px;
+            color: $primary-green;
+            font-family: $primary-text-font;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                background: $primary-green;
+                color: white;
+            }
         }
     }
 }

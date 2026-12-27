@@ -1,11 +1,10 @@
-@use '../../../styles.scss' as *;
+@use 'variables' as *;
 
 .services-section {
     color: white;
     position: relative;
     overflow: visible;
-    padding: 120px 0 160px 0;
-    height: 50vh;
+    padding: 110px 0 200px; // the helper below covers the last 150px
 
     &::before {
         content: '';
@@ -90,13 +89,13 @@
   font-family: $primary-text-font;
   font-size: 15px;
   font-weight: 600;
-  color: $primary-golden;
+  color: $golden-on-light;
   text-decoration: none;
   cursor: pointer;
   transition: color 0.2s ease, letter-spacing 0.2s ease;
 
   &:hover {
-    color: darken(#d08e3d, 12%);
+    color: $primary-green;
     letter-spacing: 0.3px;
   }
 }
@@ -105,7 +104,6 @@
 @media (max-width: ($mobile - 1px)) {
     .services-section {
         padding: 80px 20px 100px 20px;
-        height: auto;
 
         h1 {
             font-size: 2.25rem;

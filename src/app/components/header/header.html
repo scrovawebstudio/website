@@ -11,14 +11,14 @@
                     <span class="bar bar3"></span>
                 </span>
             </button>
-            <a class="navbar-brand" routerLink="/home">sujitgajare</a>
+            <a class="navbar-brand" routerLink="/">sujitgajare</a>
             <a class="btn btn-primary get-started-btn d-lg-none" routerLink="/contact">Get Started</a>
         </div>
         <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent"
             [class.show]="isMenuOpen">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+                    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>

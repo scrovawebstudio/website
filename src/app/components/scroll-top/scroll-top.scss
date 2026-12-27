@@ -1,5 +1,4 @@
-@use '../../../styles.scss' as *;
-@use 'sass:color';
+@use 'variables' as *;
 
 .scroll-top {
   position: fixed;
@@ -9,7 +8,7 @@
   height: 30px;
   border-radius: 8px;
   background: $primary-golden;
-  color: white;
+  color: $primary-green;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,7 +19,7 @@
 }
 
 .scroll-top:hover {
-  background: color.adjust($primary-golden, $lightness: -8%);
+  background: #dfa257;
 }
 
 .scroll-top svg { display: block; }

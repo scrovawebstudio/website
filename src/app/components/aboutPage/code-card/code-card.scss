@@ -1,0 +1,128 @@
+@use 'variables' as *;
+
+.card {
+    overflow: hidden;
+    border: 0;
+    border-radius: 16px;
+    background: #031d1b;
+    color: #e8efed;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15.5px;
+    line-height: 1.75;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35), 8px 8px 0 $primary-golden;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px 10px 18px;
+    background: #0f423d;
+    font-family: $primary-text-font;
+    font-size: 14px;
+    font-weight: 500;
+
+    i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #3d6560;
+    }
+
+    span {
+        flex: 1;
+        margin-left: 8px;
+    }
+
+    button {
+        min-height: 36px;
+        padding: 5px 18px;
+        border: 0;
+        border-radius: 30px;
+        background: $primary-golden;
+        color: $primary-green;
+        font-weight: 600;
+
+        &:hover {
+            background: #dfa257;
+        }
+
+        &:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.code {
+    display: block;
+    padding: 20px 22px;
+    color: inherit;
+    font: inherit;
+
+    b {
+        color: #dfa257;
+        font-weight: 400;
+    }
+
+    em {
+        color: #9fd6b8;
+        font-style: normal;
+        white-space: nowrap;
+    }
+}
+
+.line {
+    display: block;
+}
+
+// Long lines wrap under their own start, like in an editor
+.fact {
+    padding-left: 6ch;
+    text-indent: -4ch;
+}
+
+.output {
+    padding: 14px 22px;
+    border-top: 1px solid #1d4a45;
+}
+
+.waiting {
+    color: #8fb3ad;
+}
+
+.greeting {
+    display: block;
+    animation: type 0.9s steps(40);
+}
+
+@keyframes type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .greeting {
+        animation: none;
+    }
+}
+
+@media (max-width: ($mobile - 1px)) {
+    .card {
+        margin-right: 8px;
+        font-size: 12.5px;
+    }
+
+    .code {
+        padding: 16px;
+    }
+
+    .output {
+        padding: 12px 16px;
+    }
+}

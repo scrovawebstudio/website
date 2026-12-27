@@ -1,4 +1,4 @@
-@use '../../../styles.scss' as *;
+@use 'variables' as *;
 @use 'sass:color';
 
 .contact-cta {
@@ -29,7 +29,7 @@
   /* make this Get Started match the nav button style */
   .get-started-btn {
     background-color: $primary-golden;
-    color: white;
+    color: $primary-green;
     border: none;
     padding: 14px 32px;
     font-size: 16px;
@@ -40,7 +40,7 @@
   }
 
   .get-started-btn:hover {
-    background-color: #d8831c;
+    background-color: #dfa257;
   }
 
   hr {
@@ -64,7 +64,7 @@
     text-align: left;
     padding: 0 24px;
 
-    h4 {
+    h3 {
       font-family: $heading-font;
       color: white;
       font-size: 20px;
@@ -114,7 +114,7 @@
       text-align: center;
       padding: 0;
 
-      h4 {
+      h3 {
         font-size: 1.25rem;
       }
 

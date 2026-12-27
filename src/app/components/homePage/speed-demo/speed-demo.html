@@ -1,0 +1,31 @@
+<section class="speed">
+    <div class="container">
+        <h2>See What Speed Feels Like</h2>
+        <p class="lead">The same shop, opened at the same moment. Which one would you wait for?</p>
+
+        <div class="sites">
+            @for (site of sites; track site.name) {
+            <div class="site" [class.loading]="!site.ready()">
+                <div aria-hidden="true">
+                    <div class="toolbar"><i></i><i></i><i></i><span></span></div>
+                    <div class="progress"><b [class.run]="playing()" [style.animation-duration.s]="site.seconds"></b></div>
+                    <div class="shop">
+                        <div class="shop-nav"><strong>Candle Shop</strong><i></i><i></i><i></i></div>
+                        <div class="shop-banner"><strong>Handmade candles</strong><span>Shop now</span></div>
+                        <div class="shop-items">
+                            @for (wax of ['#d08e3d', '#8f5a17', '#0f423d']; track wax) {
+                            <div>
+                                <svg viewBox="0 0 60 60"><path d="M30 8c5 6 6 9 6 12a6 6 0 0 1-12 0c0-3 1-6 6-12z" fill="#f3b75f" /><rect x="18" y="29" width="24" height="25" rx="4" [attr.fill]="wax" /><path d="M30 24v6" stroke="#07312e" stroke-width="2" /></svg>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <p class="caption">{{ site.name }} <span>{{ site.ready() ? site.done : 'Still loading…' }}</span></p>
+            </div>
+            }
+        </div>
+
+        <button type="button" (click)="play()">↻ Play again</button>
+    </div>
+</section>
