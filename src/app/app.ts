@@ -1,16 +1,22 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
-import { ContactInfo } from './components/contact-info/contact-info';
-import { Copyright } from './components/copyright/copyright';
-import { ScrollTop } from './components/scroll-top/scroll-top';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, ContactInfo, Copyright, ScrollTop ],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  imports: [RouterOutlet, Header, Footer],
+  template: `
+    <app-header />
+    <main id="main" tabindex="-1">
+      <router-outlet />
+    </main>
+    <app-footer />
+  `,
+  styles: `
+    main:focus {
+      outline: none;
+    }
+  `,
 })
-export class App {
-  protected readonly title = signal('scrova-web-studio');
-}
+export class App {}

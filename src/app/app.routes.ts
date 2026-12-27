@@ -1,14 +1,44 @@
 import { Routes } from '@angular/router';
-import { Aboutpage } from './components/aboutPage/aboutpage/aboutpage';
-import { Home } from './components/homePage/home/home';
-import { Servicepage } from './components/servicepage/servicepage';
-import { Contactpage } from './components/contactpage/contactpage';
+import { Home } from './pages/home/home';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'home', pathMatch: 'full' },
-    { path: 'home', component: Home, title: 'Sujit Gajare | Frontend Developer' },
-    { path: 'about', component: Aboutpage, title: 'About | Sujit Gajare' },
-    { path: 'services', component: Servicepage, title: 'Services | Sujit Gajare' },
-    { path: 'contact', component: Contactpage, title: 'Contact | Sujit Gajare' },
-    { path: '**', redirectTo: 'home' }
+  {
+    path: '',
+    pathMatch: 'full',
+    component: Home,
+    title: 'Scrova Web Studio | Websites and web apps by Sujit Gajare',
+    data: {
+      description:
+        'Fast, accessible websites and web apps for growing businesses. Built by Sujit Gajare, a senior frontend developer in Pune with 5+ years of experience.',
+    },
+  },
+  {
+    path: 'about',
+    loadComponent: () => import('./pages/about/about').then((m) => m.About),
+    title: 'About Sujit Gajare | Scrova Web Studio',
+    data: {
+      description:
+        'Sujit Gajare is a senior frontend developer in Pune, India, working with Angular, React and WordPress for clients anywhere.',
+    },
+  },
+  {
+    path: 'services',
+    loadComponent: () => import('./pages/services/services').then((m) => m.Services),
+    title: 'Services | Scrova Web Studio',
+    data: {
+      description:
+        'WordPress websites, redesigns, speed and bug fixes, Angular and React web apps, API integration, accessibility and CI/CD.',
+    },
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+    title: 'Contact | Scrova Web Studio',
+    data: {
+      description:
+        'Tell Sujit Gajare about your website or web app project by form, WhatsApp, phone or email.',
+    },
+  },
+  { path: 'home', redirectTo: '' },
+  { path: '**', redirectTo: '' },
 ];

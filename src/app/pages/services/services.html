@@ -1,0 +1,36 @@
+<section class="page-hero dark">
+  <div class="wrap">
+    <h1>From a first website to a full web app</h1>
+    <p class="lead">
+      Choose one service or combine a few. If you're not sure which you need, describe the problem and
+      I'll suggest a way forward.
+    </p>
+  </div>
+</section>
+
+@for (group of groups; track group.title) {
+  <section class="band">
+    <div class="wrap">
+      <h2>{{ group.title }}</h2>
+      <p class="lead intro">{{ group.intro }}</p>
+      <ul class="services">
+        @for (service of group.services; track service.id) {
+          <li [id]="service.id">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.detail }}</p>
+            <ul class="includes">
+              @for (item of service.includes; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <a class="text-link" routerLink="/contact" [queryParams]="{ need: service.id }"
+              >Ask about this<span class="visually-hidden">: {{ service.title }}</span></a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<app-contact-cta />

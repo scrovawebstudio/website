@@ -1,0 +1,113 @@
+<section class="page-hero dark">
+  <div class="wrap">
+    <h1>Tell me about your project</h1>
+    <p class="lead">A few lines are enough. Send them as an email or straight to WhatsApp.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <form [formGroup]="form" (ngSubmit)="send()" novalidate>
+      <fieldset>
+        <legend>What do you need? <span class="optional">(optional)</span></legend>
+        <div class="needs">
+          @for (service of services; track service.id) {
+            <label>
+              <input type="radio" formControlName="need" [value]="service.need" />
+              <span>{{ service.need }}</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          type="text"
+          autocomplete="name"
+          formControlName="name"
+          required
+          [attr.aria-invalid]="showError('name')"
+          [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+        />
+        @if (showError('name')) {
+          <p class="error" id="name-error">Please enter your name.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email address <span class="optional">(optional for WhatsApp)</span></label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          required
+          [attr.aria-invalid]="showError('email')"
+          [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+        />
+        @if (showError('email')) {
+          <p class="error" id="email-error">Please enter an email address I can reply to, like name&#64;example.com.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="message">Your project</label>
+        <textarea
+          id="message"
+          rows="6"
+          formControlName="message"
+          required
+          [attr.aria-invalid]="showError('message')"
+          [attr.aria-describedby]="showError('message') ? 'message-error' : 'message-hint'"
+        ></textarea>
+        @if (showError('message')) {
+          <p class="error" id="message-error">Please describe what you need.</p>
+        } @else {
+          <p class="hint" id="message-hint">Your current website address and any deadline help me reply faster.</p>
+        }
+      </div>
+
+      <div class="trap" aria-hidden="true">
+        <label for="gotcha">Leave this empty</label>
+        <input id="gotcha" type="text" tabindex="-1" autocomplete="off" formControlName="_gotcha" />
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">
+          {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+        </button>
+        <button type="button" class="btn outline" (click)="sendWhatsApp()">Send on WhatsApp</button>
+      </div>
+
+      <div role="status">
+        @if (status() === 'sent') {
+          <p class="result">Thank you, your message has been sent. I'll reply to you by email.</p>
+        }
+        @if (status() === 'failed') {
+          <p class="result failed">
+            Your message could not be sent. Please try again, use WhatsApp, or email
+            <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+          </p>
+        }
+      </div>
+    </form>
+
+    <aside>
+      <h2>Or reach me directly</h2>
+      <dl>
+        <dt>Phone</dt>
+        <dd><a [href]="'tel:' + site.phone">{{ site.phoneLabel }}</a></dd>
+        <dt>WhatsApp</dt>
+        <dd><a [href]="site.whatsapp" target="_blank" rel="noopener">Start a chat</a></dd>
+        <dt>Email</dt>
+        <dd><a [href]="'mailto:' + site.email">{{ site.email }}</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a [href]="site.linkedin" target="_blank" rel="noopener">Sujit Gajare</a></dd>
+        <dt>Location</dt>
+        <dd>{{ site.location }}</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
