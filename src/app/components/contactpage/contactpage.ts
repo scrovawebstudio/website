@@ -1,6 +1,7 @@
 import { Component, DOCUMENT, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { LINKS, SERVICE_LIST } from '../../content';
 
 type Field = 'name' | 'email' | 'message';
 
@@ -13,6 +14,9 @@ type Field = 'name' | 'email' | 'message';
 export class Contactpage {
   private readonly document = inject(DOCUMENT);
 
+  protected readonly links = LINKS;
+  protected readonly services = SERVICE_LIST;
+
   contactForm: FormGroup;
   protected readonly status = signal<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
@@ -20,6 +24,7 @@ export class Contactpage {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.pattern(/\S/)]],
       email: ['', [Validators.required, Validators.email]],
+      service: [''],
       message: ['', [Validators.required, Validators.pattern(/\S/)]],
       // Hidden from people. Formspree drops messages where a bot has filled it in.
       _gotcha: ['']
@@ -40,7 +45,7 @@ export class Contactpage {
     this.http.post('https://formspree.io/f/mreoyepe', this.contactForm.value).subscribe({
       next: () => {
         this.status.set('sent');
-        this.contactForm.reset();
+        this.contactForm.reset({ service: '' });
       },
       error: () => this.status.set('failed')
     });
@@ -52,8 +57,8 @@ export class Contactpage {
       return;
     }
 
-    const { name, email, message } = this.contactForm.value;
-    const lines = [`Name: ${name}`, email && `Email: ${email}`, `Message: ${message}`];
+    const { name, email, service, message } = this.contactForm.value;
+    const lines = [`Name: ${name}`, email && `Email: ${email}`, service && `Service: ${service}`, `Message: ${message}`];
     const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
     const phone = '918149862034';
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');

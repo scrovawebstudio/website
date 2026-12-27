@@ -3,7 +3,10 @@
     <app-header />
   </div>
   <router-outlet />
+  <!-- The contact page already has the form and the details that this section leads to -->
+  @if (!onContactPage()) {
   <app-contact-info></app-contact-info>
+  }
   <app-copyright></app-copyright>
   <app-scroll-top></app-scroll-top>
 </section>

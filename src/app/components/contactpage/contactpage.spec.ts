@@ -40,9 +40,12 @@ describe('Contactpage', () => {
 
   it('sends the message and confirms it on the page', async () => {
     fill(answers);
+    const service = page.querySelector<HTMLSelectElement>('#service')!;
+    service.value = 'Shopify Stores';
+    service.dispatchEvent(new Event('change'));
     await submit();
     const request = http.expectOne(endpoint);
-    expect(request.request.body).toEqual({ ...answers, _gotcha: '' });
+    expect(request.request.body).toEqual({ ...answers, service: 'Shopify Stores', _gotcha: '' });
     request.flush({ ok: true });
     await fixture.whenStable();
     expect(page.querySelector('[role=status]')?.textContent).toContain('has been sent');
