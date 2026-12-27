@@ -1,9 +1,19 @@
 import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { LINKS, SERVICE_LIST } from '../../content';
+import { map } from 'rxjs';
+import { ENQUIRY_OPTIONS, LINKS } from '../../content';
 
-type Field = 'name' | 'email' | 'message';
+type Field = 'message' | 'name' | 'email';
+type Draft = Record<Field | 'service', string>;
+
+const tidy = (value: Draft): Draft => ({
+  name: value.name.trim(),
+  email: value.email.trim(),
+  service: value.service,
+  message: value.message.trim()
+});
 
 @Component({
   selector: 'app-contactpage',
@@ -13,23 +23,25 @@ type Field = 'name' | 'email' | 'message';
 })
 export class Contactpage {
   private readonly document = inject(DOCUMENT);
+  private readonly http = inject(HttpClient);
 
   protected readonly links = LINKS;
-  protected readonly services = SERVICE_LIST;
+  protected readonly options = ENQUIRY_OPTIONS;
 
-  contactForm: FormGroup;
+  protected readonly contactForm: FormGroup = inject(FormBuilder).group({
+    service: [''],
+    message: ['', [Validators.required, Validators.pattern(/\S/)]],
+    name: ['', [Validators.required, Validators.pattern(/\S/)]],
+    email: ['', [Validators.required, Validators.email]],
+    // Hidden from people. Formspree drops messages where a bot has filled it in.
+    _gotcha: ['']
+  });
   protected readonly status = signal<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {
-    this.contactForm = this.fb.group({
-      name: ['', [Validators.required, Validators.pattern(/\S/)]],
-      email: ['', [Validators.required, Validators.email]],
-      service: [''],
-      message: ['', [Validators.required, Validators.pattern(/\S/)]],
-      // Hidden from people. Formspree drops messages where a bot has filled it in.
-      _gotcha: ['']
-    });
-  }
+  /** What the phone shows while the visitor types. */
+  protected readonly draft = toSignal(this.contactForm.valueChanges.pipe(map(tidy)), {
+    initialValue: tidy(this.contactForm.value)
+  });
 
   protected showError(field: Field): boolean {
     const control = this.contactForm.controls[field];
@@ -37,7 +49,7 @@ export class Contactpage {
   }
 
   onSubmit() {
-    if (this.status() === 'sending' || !this.check(['name', 'email', 'message'])) {
+    if (this.status() === 'sending' || !this.check(['message', 'name', 'email'])) {
       return;
     }
 
@@ -45,7 +57,7 @@ export class Contactpage {
     this.http.post('https://formspree.io/f/mreoyepe', this.contactForm.value).subscribe({
       next: () => {
         this.status.set('sent');
-        this.contactForm.reset({ service: '' });
+        this.contactForm.reset({ service: '', message: '', name: '', email: '', _gotcha: '' });
       },
       error: () => this.status.set('failed')
     });
@@ -53,13 +65,14 @@ export class Contactpage {
 
   // WhatsApp already shares the sender's number, so an email address is not needed.
   sendWhatsApp() {
-    if (!this.check(['name', 'message'])) {
+    if (!this.check(['message', 'name'])) {
       return;
     }
 
-    const { name, email, service, message } = this.contactForm.value;
-    const lines = [`Name: ${name}`, email && `Email: ${email}`, service && `Service: ${service}`, `Message: ${message}`];
-    const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
+    // The same words that the phone on the page shows, without the unanswered parts
+    const { name, email, service, message } = this.draft();
+    const parts = [`Hi Sujit, I'm ${name}.`, service && `I'm interested in: ${service}`, message, email && `Reach me at ${email}`];
+    const text = encodeURIComponent(parts.filter(Boolean).join('\n\n'));
     const phone = '918149862034';
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
   }

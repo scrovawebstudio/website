@@ -28,6 +28,10 @@ describe('Contactpage', () => {
     }
   }
 
+  function pick(label: string): void {
+    [...page.querySelectorAll('label')].find((tile) => tile.textContent?.trim() === label)!.querySelector('input')!.click();
+  }
+
   async function submit(): Promise<void> {
     page.querySelector('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
@@ -40,12 +44,10 @@ describe('Contactpage', () => {
 
   it('sends the message and confirms it on the page', async () => {
     fill(answers);
-    const service = page.querySelector<HTMLSelectElement>('#service')!;
-    service.value = 'Shopify Stores';
-    service.dispatchEvent(new Event('change'));
+    pick('Shopify store');
     await submit();
     const request = http.expectOne(endpoint);
-    expect(request.request.body).toEqual({ ...answers, service: 'Shopify Stores', _gotcha: '' });
+    expect(request.request.body).toEqual({ ...answers, service: 'Shopify store', _gotcha: '' });
     request.flush({ ok: true });
     await fixture.whenStable();
     expect(page.querySelector('[role=status]')?.textContent).toContain('has been sent');
@@ -60,12 +62,24 @@ describe('Contactpage', () => {
     expect(page.querySelector<HTMLTextAreaElement>('#message')?.value).toBe(answers.message);
   });
 
+  it('writes the message on the phone as the visitor fills in the form', async () => {
+    const bubble = () => page.querySelector('.bubble')!.textContent;
+    expect(bubble()).toContain('your name');
+    fill(answers);
+    pick('Mobile app');
+    await fixture.whenStable();
+    for (const text of ["I'm Asha.", 'Mobile app', 'Slow & old', 'asha@example.com']) {
+      expect(bubble()).toContain(text);
+    }
+    expect(page.querySelector('.bubble .blank')).toBeNull();
+  });
+
   it('opens WhatsApp without an email address', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     fill({ name: 'Asha', message: 'Slow & old' });
     [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('WhatsApp'))!.click();
     const link = new URL(open.mock.calls[0][0] as string);
-    expect(link.searchParams.get('text')).toBe('Name: Asha\nMessage: Slow & old');
+    expect(link.searchParams.get('text')).toBe("Hi Sujit, I'm Asha.\n\nSlow & old");
     open.mockRestore();
   });
 });

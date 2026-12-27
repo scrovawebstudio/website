@@ -99,6 +99,19 @@ export const SERVICE_LIST: Service[] = [
   },
 ];
 
+/** The tiles on the contact page. The label is also what appears in the message. */
+export const ENQUIRY_OPTIONS = [
+  { label: 'WordPress website', icon: 'wordpress' },
+  { label: 'Shopify store', icon: 'shopify' },
+  { label: 'Web application', icon: 'angular' },
+  { label: 'Mobile app', icon: 'react' },
+  { label: 'HTML & CSS website', icon: 'html5' },
+  { label: 'API integration', icon: 'integration' },
+  { label: 'Faster website', icon: 'speed' },
+  { label: 'Accessibility', icon: 'accessibility' },
+  { label: 'Fixes and support', icon: 'repair' },
+];
+
 export interface Project {
   name: string;
   url: string;

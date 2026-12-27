@@ -1,16 +1,20 @@
 @use 'variables' as *;
 
 $field-border: #8a9a96;
+$green-light: #0f423d;
 
-.contact-hero {
+.contact {
     position: relative;
-    padding: 72px 0 200px;
-    color: white;
+    padding: 56px 0 96px;
+    color: $primary-green;
+    font-family: $primary-text-font;
 
+    // The slanted green area behind the heading
     &::before {
         content: '';
         position: absolute;
-        inset: 0;
+        inset: 0 0 auto;
+        height: 540px;
         background: $primary-green;
         transform: skewY(-6deg);
         transform-origin: top left;
@@ -18,58 +22,110 @@ $field-border: #8a9a96;
     }
 
     h1 {
-        margin-bottom: 16px;
+        margin: 0 0 14px;
+        color: white;
         font-family: $heading-font;
         font-size: 54px;
         font-weight: 600;
     }
-
-    .subtitle {
-        max-width: 700px;
-        margin: 0;
-        font-family: $primary-text-font;
-        font-size: 18px;
-        line-height: 1.6;
-    }
 }
 
-.contact-main {
-    position: relative;
-    margin-top: -140px;
-    margin-bottom: 96px;
-    font-family: $primary-text-font;
-}
-
-// One panel: the form on white, the details on a warm tint
-.contact-card {
+.layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    overflow: hidden;
-    border-radius: 16px;
-    background: white;
-    box-shadow: 0 24px 60px rgba(7, 49, 46, 0.18);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+}
 
-    h2 {
-        margin: 0 0 28px;
+.subtitle {
+    max-width: 36em;
+    margin: 0 0 36px;
+    color: #dbe6e3;
+    font-size: 18px;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 24px 60px rgba($primary-green, 0.17);
+
+    fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    legend {
+        float: none;
+        margin-bottom: 14px;
         font-family: $heading-font;
-        font-size: 30px;
+        font-size: 20px;
         font-weight: 600;
     }
 }
 
-.form-side {
-    padding: 48px;
-    color: $primary-green;
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
 }
 
-.contact-form {
+.tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 58px;
+    padding: 9px 13px;
+    border: 1px solid #cfd8d3;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: border-color 0.15s, background-color 0.15s;
+
+    // Covers the whole tile, so all of it can be clicked
+    input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    img {
+        flex: none;
+    }
+
+    &:hover {
+        border-color: $primary-green;
+    }
+
+    &:has(:checked) {
+        border-color: $golden-on-light;
+        background: #fbf1e0;
+        box-shadow: inset 0 0 0 1px $golden-on-light;
+    }
+
+    &:has(:focus-visible) {
+        outline: 3px solid $primary-green;
+        outline-offset: 2px;
+    }
+}
+
+.pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 20px;
-}
-
-.wide {
-    grid-column: 1 / -1;
+    gap: 28px 16px;
 }
 
 .form-row {
@@ -78,12 +134,12 @@ $field-border: #8a9a96;
     gap: 8px;
 
     label {
-        font-size: 15px;
+        font-family: $heading-font;
+        font-size: 20px;
         font-weight: 600;
     }
 
     input,
-    select,
     textarea {
         width: 100%;
         min-height: 50px;
@@ -110,23 +166,16 @@ $field-border: #8a9a96;
         }
     }
 
-    select {
-        appearance: none;
-        padding-right: 44px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307312e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-        background-position: right 14px center;
-        background-repeat: no-repeat;
-        background-size: 20px;
-    }
-
     textarea {
-        min-height: 160px;
+        min-height: 124px;
         resize: vertical;
     }
 }
 
 .label-note {
     color: #5b6b71;
+    font-family: $primary-text-font;
+    font-size: 14px;
     font-weight: 400;
 }
 
@@ -144,7 +193,6 @@ $field-border: #8a9a96;
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-top: 6px;
 
     button {
         display: inline-flex;
@@ -190,7 +238,7 @@ $field-border: #8a9a96;
 
 // No empty gap below the buttons until there is a result to show
 [role='status']:not(:has(p)) {
-    margin-top: -22px;
+    margin-top: -28px;
 }
 
 .form-result {
@@ -209,140 +257,231 @@ $field-border: #8a9a96;
     }
 }
 
-.details-side {
-    display: flex;
-    flex-direction: column;
-    padding: 48px 40px;
-    background: #f3e9d6;
-    color: $primary-green;
-
-    a {
-        color: $primary-green;
-        text-decoration: none;
-
-        &:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        &:focus-visible {
-            outline: 3px solid $primary-green;
-            outline-offset: 3px;
-        }
-    }
+.side {
+    position: sticky;
+    top: 24px;
+    width: min(372px, 100%);
+    justify-self: center;
 }
 
-.details {
-    display: grid;
-    gap: 26px;
-    margin: 0 0 40px;
-    padding: 0;
-    list-style: none;
+.phone {
+    padding: 12px;
+    border-radius: 46px;
+    background: #031d1b;
+    box-shadow: 0 36px 70px rgba($primary-green, 0.33), inset 0 0 0 2px #2c5a55;
+}
 
-    li {
-        display: flex;
-        align-items: center;
-        gap: 16px;
+.screen {
+    display: flex;
+    flex-direction: column;
+    height: 640px;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #f3e9d6;
+}
+
+.screen-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 18px 14px;
+    background: $green-light;
+    color: white;
+    line-height: 1.35;
+
+    img {
+        border-radius: 50%;
+    }
+
+    strong,
+    span {
+        display: block;
+    }
+
+    strong {
         font-weight: 600;
     }
 
-    .icon {
+    span {
+        color: #b9cbc7;
+        font-size: 13px;
+    }
+}
+
+.chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.bubble {
+    align-self: flex-end;
+    max-width: 92%;
+    padding: 13px 16px;
+    border-radius: 16px 16px 4px 16px;
+    background: #dcefdc;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.13);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    p {
+        margin: 0;
+    }
+
+    p + p {
+        margin-top: 14px;
+    }
+
+    .blank {
+        color: #56695f;
+    }
+}
+
+// A long message is shortened here so it stays inside the phone
+.bubble-message {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+}
+
+.chat-note {
+    margin: 18px 0 0;
+    color: #4d625e;
+    font-size: 14px;
+    text-align: center;
+}
+
+.shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 4px 8px 26px;
+
+    a {
         display: grid;
-        flex: none;
         place-items: center;
-        width: 46px;
-        height: 46px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
         background: $primary-green;
         color: $primary-golden;
+
+        &:hover {
+            background: $green-light;
+            color: white;
+        }
     }
 
     svg {
         width: 22px;
         height: 22px;
     }
-
-    .label {
-        display: block;
-        color: #4d625e;
-        font-size: 14px;
-        font-weight: 400;
-    }
 }
 
-.social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
-    margin-top: auto;
-    padding-top: 28px;
-    border-top: 1px solid rgba($primary-green, 0.2);
+.direct {
+    display: grid;
+    justify-items: center;
+    margin: 24px 0 0;
 
     a {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 44px;
+        padding: 6px 0;
+        color: $primary-green;
         font-weight: 600;
-    }
+        text-decoration: none;
 
-    svg {
-        width: 20px;
-        height: 20px;
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
     }
 }
 
-@media (max-width: 1099px) {
-    .contact-card {
+.side a:focus-visible {
+    outline: 3px solid $golden-on-light;
+    outline-offset: 3px;
+}
+
+@media (max-width: ($desktop - 1px)) {
+    .layout {
         grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
     }
 
-    .details {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .social-links {
-        margin-top: 0;
+    .side {
+        position: static;
     }
 }
 
 @media (max-width: ($mobile - 1px)) {
-    .contact-hero {
-        padding: 48px 8px 170px;
+    .contact {
+        padding: 40px 0 56px;
 
         h1 {
-            font-size: 2.5rem;
-        }
-
-        .subtitle {
-            font-size: 1rem;
+            font-size: 2.25rem;
         }
     }
 
-    .contact-main {
-        margin-top: -120px;
-        margin-bottom: 56px;
+    .subtitle {
+        margin-bottom: 28px;
+        font-size: 1rem;
     }
 
     .contact-form {
+        padding: 26px 18px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile {
+        gap: 9px;
+        padding: 8px 10px;
+        font-size: 14px;
+
+        &:last-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .pair {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .details {
-        grid-template-columns: minmax(0, 1fr);
+    .screen {
+        height: 540px;
     }
 
-    .details li {
-        gap: 12px;
-        font-size: 15px;
-    }
+    .shortcuts {
+        gap: 6px;
 
-    .form-side,
-    .details-side {
-        padding: 32px 20px;
+        a {
+            width: 46px;
+            height: 46px;
+        }
     }
 
     .button-group button {
         width: 100%;
+    }
+}
+
+@media (max-width: 359px) {
+    .tile {
+        gap: 7px;
+        padding: 8px;
+        font-size: 13px;
+
+        img {
+            width: 22px;
+            height: 22px;
+        }
     }
 }
