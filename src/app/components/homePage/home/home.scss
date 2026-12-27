@@ -13,7 +13,9 @@
         /* angle the background – tweak the degree as needed */
         transform: skewY(-10deg); // negative skew makes the bottom edge slant
         z-index: -1; // put it behind the content
-        max-height: 82vh;
+        // The pixel minimum keeps the white text on green on short screens
+        bottom: auto;
+        height: max(82vh, 738px);
     }
 }
 
@@ -89,7 +91,7 @@ img {
 // Responsive styles
 @media (max-width: ($mobile - 1px)) {
     .homepage-bg::before {
-        max-height: 95vh;
+        height: max(95vh, 800px);
     }
 
     main {
@@ -141,5 +143,13 @@ img {
 
     .right-section {
         max-width: 35%;
+    }
+}
+
+// Keeps the hero off the screen edges where the container fills the width
+@media (min-width: $tablet) and (max-width: 1300px) {
+    main {
+        padding-left: 35px;
+        padding-right: 35px;
     }
 }
