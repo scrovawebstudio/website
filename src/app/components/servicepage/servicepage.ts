@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { Header } from '../header/header';
-import { ContactInfo } from '../contact-info/contact-info';
-import { Copyright } from '../copyright/copyright';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-servicepage',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './servicepage.html',
   styleUrl: './servicepage.scss',
 })
