@@ -82,7 +82,7 @@ export class Contactpage {
     const { name, email, service, message } = this.draft();
     const parts = [`Hi Sujit, I'm ${name}.`, service && `I'm interested in: ${service}`, message, email && `Reach me at ${email}`];
     const text = encodeURIComponent(parts.filter(Boolean).join('\n\n'));
-    const phone = '918149862034';
+    const phone = '918796751997';
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener');
   }
 

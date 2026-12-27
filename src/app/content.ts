@@ -2,7 +2,7 @@
 export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/sujit-gajare-435258120/',
   instagram: 'https://www.instagram.com/sujitgajare/',
-  whatsapp: 'https://wa.me/918149862034',
+  whatsapp: 'https://wa.me/918796751997',
 };
 
 export interface Service {
