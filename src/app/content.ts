@@ -109,6 +109,13 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    name: 'INOMS',
+    url: 'https://inoms.in/',
+    image: 'assets/project-inoms.webp',
+    imageAlt: 'INOMS home page with an interactive product demo',
+    text: 'Offline business software for Indian shops, garages, and workshops. It handles billing with GST, inventory, and repair jobs, and visitors can try an interactive demo on the website.',
+  },
+  {
     name: 'Kundali Milan',
     url: 'https://scrovawebstudio.github.io/kundali-milan/',
     image: 'assets/project-kundali-milan.webp',
