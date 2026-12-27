@@ -1,6 +1,6 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
-.testimonials-section {
+.projects-section {
   background: #faf7f0;
   padding: 0 0 100px;
   color: $primary-green;
@@ -21,30 +21,43 @@
     font-size: 16px;
   }
 
-  .testimonial-grid {
+  .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
-    align-items: start;
   }
 
-  .testimonial-item {
+  .project-item {
+    overflow: hidden;
     background: white;
     border-radius: 12px;
-    padding: 28px 36px;
     text-align: left;
-    position: relative;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 
-    .quote {
-      font-family: $heading-font;
-      font-size: 44px;
-      color: $primary-golden;
-      margin-bottom: 18px;
-      line-height: 1;
+    &:only-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      max-width: 640px;
     }
 
-    .testimonial-text {
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .project-text {
+      padding: 28px 36px;
+    }
+
+    h3 {
+      font-family: $heading-font;
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    p {
       font-family: $primary-text-font;
       color: #555;
       line-height: 1.8;
@@ -52,12 +65,16 @@
       margin-bottom: 18px;
     }
 
-    .author {
-      display: inline-block;
+    a {
       font-family: $primary-text-font;
-      color: $primary-green;
+      color: $golden-on-light;
       font-weight: 600;
       font-size: 15px;
+      text-decoration: none;
+
+      &:hover {
+        color: $primary-green;
+      }
     }
   }
 
@@ -73,34 +90,22 @@
       font-size: 0.9rem;
     }
 
-    .testimonial-grid {
-      grid-template-columns: 1fr;
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
 
-    .testimonial-item {
+    .project-item .project-text {
       padding: 20px;
-
-      .quote {
-        font-size: 2rem;
-      }
-
-      .testimonial-text {
-        font-size: 0.9rem;
-      }
-
-      .author {
-        font-size: 0.9rem;
-      }
     }
   }
 
   @media (max-width: ($tablet - 1px)) and (min-width: $mobile) {
-    .testimonial-grid {
+    .project-grid {
       gap: 28px;
     }
 
-    .testimonial-item {
+    .project-item .project-text {
       padding: 24px 28px;
     }
 

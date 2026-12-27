@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SERVICE_LIST } from '../../../content';
 
 @Component({
   selector: 'app-services',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './services.scss',
 })
 export class Services {
-
+  protected readonly services = SERVICE_LIST;
 }

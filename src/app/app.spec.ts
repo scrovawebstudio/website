@@ -21,6 +21,6 @@ describe('App', () => {
   it('links every service to the contact page', async () => {
     const harness = await RouterTestingHarness.create('/services');
     const links = [...harness.fixture.nativeElement.querySelectorAll('a.service-cta')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(Array(6).fill('/contact'));
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(Array(9).fill('/contact'));
   });
 });

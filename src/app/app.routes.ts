@@ -5,9 +5,9 @@ import { Servicepage } from './components/servicepage/servicepage';
 import { Contactpage } from './components/contactpage/contactpage';
 
 export const routes: Routes = [
-    { path: '', pathMatch: 'full', component: Home, title: 'Sujit Gajare | Frontend Developer', data: { description: "Sujit Gajare — Senior Frontend Developer specializing in Angular, React, and accessible, high-performance web applications. Based in Maharashtra, India." } },
-    { path: 'about', component: Aboutpage, title: 'About | Sujit Gajare', data: { description: "Hi, I'm a Senior Frontend Developer specializing in creating intuitive and responsive web applications." } },
-    { path: 'services', component: Servicepage, title: 'Services | Sujit Gajare', data: { description: "Expert frontend development services: web applications, accessibility, API integration, CI/CD automation and performance optimization." } },
+    { path: '', pathMatch: 'full', component: Home, title: 'Sujit Gajare | Frontend Developer', data: { description: "Sujit Gajare — Senior Frontend Developer in Pune, India. WordPress and Shopify websites, Angular and React web applications, and React Native mobile apps." } },
+    { path: 'about', component: Aboutpage, title: 'About | Sujit Gajare', data: { description: "About Sujit Gajare, a Senior Frontend Developer in Pune, India, working with Angular, React, React Native, WordPress and Shopify." } },
+    { path: 'services', component: Servicepage, title: 'Services | Sujit Gajare', data: { description: "WordPress websites, Shopify stores, Angular and React web applications, React Native mobile apps, API integration, speed, accessibility and maintenance." } },
     { path: 'contact', component: Contactpage, title: 'Contact | Sujit Gajare', data: { description: "Get in touch with Sujit Gajare for collaboration or inquiries." } },
     { path: 'home', redirectTo: '' },
     { path: '**', redirectTo: '' }

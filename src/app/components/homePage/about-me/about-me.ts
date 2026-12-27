@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { LINKS } from '../../../content';
 
 @Component({
   selector: 'app-about-me',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './about-me.scss',
 })
 export class AboutMe {
-
+  protected readonly links = LINKS;
 }

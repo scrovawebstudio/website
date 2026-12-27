@@ -1,4 +1,4 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
 /* about page styles */
 .about-hero {
@@ -65,7 +65,7 @@
             margin-bottom: 24px;
 
             a {
-                color: $primary-golden;
+                color: $golden-on-light;
                 font-size: 24px;
             }
         }
@@ -104,6 +104,8 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 32px;
+            max-width: 760px;
+            margin: 0 auto;
         }
 
         .tech-item {

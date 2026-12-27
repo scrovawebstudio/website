@@ -1,5 +1,4 @@
-@use '../../../../styles.scss' as *;
-@use 'sass:color';
+@use 'variables' as *;
 
 .about-section {
     background: #faf7f0;
@@ -60,7 +59,7 @@
 
         .read-more-btn {
             background-color: $primary-golden;
-            color: white;
+            color: $primary-green;
             border: none;
             padding: 16px 40px;
             font-size: 15px;
@@ -74,7 +73,7 @@
         }
 
         .read-more-btn:hover {
-            background-color: color.adjust($primary-golden, $lightness: -10%);
+            background-color: #dfa257;
         }
     }
 }

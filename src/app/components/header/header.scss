@@ -1,4 +1,4 @@
-@use '../../../styles.scss' as *;
+@use 'variables' as *;
 
 // Must match Bootstrap's lg breakpoint, which navbar-expand-lg and d-lg-* use in header.html
 $nav-expand: 992px;

@@ -1,4 +1,4 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
 .services-section {
     background: $background-offwhite;
@@ -57,7 +57,7 @@
             border-right: none;
         }
 
-        .service-item:nth-child(-n+3) {
+        .service-item:nth-child(-n+6) {
             border-bottom: 1px solid #e5e5e5;
         }
     }
@@ -117,11 +117,11 @@
                 border-right: none;
             }
 
-            .service-item:nth-child(-n+4) {
+            .service-item:nth-child(-n+8) {
                 border-bottom: 1px solid #e5e5e5;
             }
 
-            .service-item:nth-child(n+5) {
+            .service-item:nth-child(n+9) {
                 border-bottom: none;
             }
         }

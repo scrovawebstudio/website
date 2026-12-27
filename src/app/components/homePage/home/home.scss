@@ -1,4 +1,4 @@
-@use '../../../../styles.scss' as *;
+@use 'variables' as *;
 
 .homepage-bg {
     // position: relative;          // establish stacking context
@@ -68,7 +68,7 @@ img {
 
 .homepage-btn {
     background-color: $primary-golden;
-    color: white;
+    color: $primary-green;
     border: none;
     padding: 14px 32px;
     font-size: 16px;
@@ -79,7 +79,7 @@ img {
 }
 
 .homepage-btn:hover {
-    background-color: #d8831c;
+    background-color: #dfa257;
 }
 
 .text-golden {
